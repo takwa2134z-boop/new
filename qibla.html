@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>القبلة</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>اتجاه القبلة</header>
+
+<div class="container">
+
+  <div class="card">
+    <button onclick="start()">تحديد الاتجاه</button>
+  </div>
+
+  <div class="card">
+    <h2 id="result">---</h2>
+  </div>
+
+</div>
+
+<footer>© تقوى حامد عبيد</footer>
+
+<script>
+const kaabaLat=21.4225;
+const kaabaLon=39.8262;
+
+function calc(lat,lon){
+  let φK=kaabaLat*Math.PI/180;
+  let φ=lat*Math.PI/180;
+  let λ=lon*Math.PI/180;
+  let λK=kaabaLon*Math.PI/180;
+
+  let y=Math.sin(λK-λ);
+  let x=Math.cos(φ)*Math.tan(φK)-Math.sin(φ)*Math.cos(λK-λ);
+
+  let brng=Math.atan2(y,x)*180/Math.PI;
+  return (brng+360)%360;
+}
+
+function start(){
+  navigator.geolocation.getCurrentPosition(pos=>{
+
+    let q=calc(pos.coords.latitude,pos.coords.longitude);
+
+    window.addEventListener("deviceorientation",e=>{
+
+      let h=e.alpha;
+      let diff=q-h;
+
+      if(diff<0)diff+=360;
+      if(diff>180)diff-=360;
+
+      if(diff>20){
+        document.getElementById("result").innerHTML="حرك لليسار ⬅️";
+      }
+      else if(diff<-20){
+        document.getElementById("result").innerHTML="حرك لليمين ➡️";
+      }
+      else{
+        document.getElementById("result").innerHTML="القبلة أمامك ☝️";
+      }
+
+    });
+
+  });
+}
+</script>
+
+</body>
+</html>

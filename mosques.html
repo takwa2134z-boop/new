@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>المساجد</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>أقرب المساجد</header>
+
+<div class="container">
+
+  <div class="card">
+    <button onclick="go()">عرض أقرب المساجد</button>
+    <p id="loc"></p>
+  </div>
+
+</div>
+
+<footer>© تقوى حامد عبيد</footer>
+
+<script>
+function go(){
+  navigator.geolocation.getCurrentPosition(pos=>{
+
+    let lat=pos.coords.latitude;
+    let lon=pos.coords.longitude;
+
+    document.getElementById("loc").innerHTML=
+    lat+" , "+lon;
+
+    window.open(`https://www.google.com/maps/search/mosque/@${lat},${lon},15z`);
+  });
+}
+</script>
+
+</body>
+</html>

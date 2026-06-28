@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>مواقيت الصلاة</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>مواقيت الصلاة</header>
+
+<div class="container">
+
+  <!-- الوقت الحالي -->
+  <div class="card">
+    <h3>الوقت الحالي</h3>
+    <p id="time"></p>
+  </div>
+
+  <!-- المتبقي -->
+  <div class="card">
+    <h3>متبقي على صلاة المغرب</h3>
+    <p id="maghrib"></p>
+  </div>
+
+</div>
+
+<footer>© تقوى حامد عبيد</footer>
+
+<script>
+function updateTime(){
+  document.getElementById("time").innerHTML =
+  new Date().toLocaleTimeString();
+}
+setInterval(updateTime,1000);
+updateTime();
+
+let maghrib = new Date();
+maghrib.setHours(19,30,0);
+
+function updateMaghrib(){
+  let now = new Date();
+  let diff = maghrib - now;
+
+  if(diff < 0){
+    document.getElementById("maghrib").innerHTML="دخل وقت الصلاة";
+    return;
+  }
+
+  let h = Math.floor(diff/3600000);
+  let m = Math.floor(diff%3600000/60000);
+  let s = Math.floor(diff%60000/1000);
+
+  document.getElementById("maghrib").innerHTML =
+  h+"س "+m+"د "+s+"ث";
+}
+setInterval(updateMaghrib,1000);
+</script>
+
+</body>
+</html>
